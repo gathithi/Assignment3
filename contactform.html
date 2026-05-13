@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h1>Contact Form</h1>
+
+    <label for="fullname">Full name:</label>
+    <input type="text" id="fullname" placeholder="Jane Doe" />
+
+    <label for="email">Email address:</label>
+    <input type="email" id="email" placeholder="jane@example.com" />
+
+    <label for="phone">Phone number:</label>
+    <input type="tel" id="phone" placeholder="+254 700 000 000" />
+
+    <label for="subject">Subject line:</label>
+    <input type="text" id="subject" placeholder="Enter subject" />
+
+    <label for="message">Message:</label>
+    <textarea id="message" placeholder="Write your message here..."></textarea>
+
+    <label>Send message:</label>
+    <button onclick="handleSubmit()">Send message</button>
+
+    <p id="feedback"></p>
+  </div>
+
+  <script>
+    function handleSubmit() {
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const fb = document.getElementById('feedback');
+
+      if (!name || !email || !phone || !subject || !message) {
+        fb.textContent = 'Please fill in all fields.';
+        fb.style.color = 'red';
+        return;
+      }
+
+      fb.textContent = 'Message sent successfully!';
+      fb.style.color = 'green';
+
+      document.getElementById('fullname').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('subject').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
